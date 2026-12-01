@@ -10,4 +10,5 @@
 // clients default it to true and would send the developer role, which most hosts reject.
 // 1.7.1: OpenRouter image models use openrouter-chat-images on /api/v1/chat/completions
 // and openrouter-images on /api/v1/images; older clients only implement the old openrouter-images.
+// Google AI Studio models also use the google-interactions API introduced in 1.7.1.
 export const MINIMUM_PI_VERSION = "1.7.1";

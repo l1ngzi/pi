@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { stream as streamAnthropic } from "../src/api/anthropic-messages.ts";
 import { stream as streamAzure } from "../src/api/azure-openai-responses.ts";
 import { stream as streamGoogle } from "../src/api/google-generative-ai.ts";
+import { stream as streamGoogleInteractions } from "../src/api/google-interactions.ts";
 import { stream as streamCompletions } from "../src/api/openai-completions.ts";
 import { stream as streamResponses } from "../src/api/openai-responses.ts";
 import type { Api, AssistantMessageEventStream, Model, ProviderResponse, StreamOptions } from "../src/types.ts";
@@ -75,6 +76,11 @@ const adapters: { api: Api; stream: StreamFn; headers: boolean }[] = [
 		api: "google-generative-ai",
 		stream: (m, o) => streamGoogle(m as Model<"google-generative-ai">, context, o),
 		headers: false,
+	},
+	{
+		api: "google-interactions",
+		stream: (m, o) => streamGoogleInteractions(m as Model<"google-interactions">, context, o),
+		headers: true,
 	},
 ];
 

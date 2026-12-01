@@ -185,6 +185,7 @@ describe("ModelRegistry", () => {
 			// Google models should still have their original baseUrl
 			expect(googleModels.length).toBeGreaterThan(0);
 			expect(googleModels[0].baseUrl).not.toBe("https://my-proxy.example.com/v1");
+			expect(googleModels.every((model) => model.api === "google-interactions")).toBe(true);
 		});
 
 		test("can mix baseUrl override and models merge", async () => {
@@ -209,7 +210,39 @@ describe("ModelRegistry", () => {
 			// Google: built-ins plus custom model
 			const googleModels = getModelsForProvider(registry, "google");
 			expect(googleModels.length).toBeGreaterThan(1);
-			expect(googleModels.some((m) => m.id === "gemini-custom")).toBe(true);
+			expect(googleModels.find((model) => model.id === "gemini-custom")?.api).toBe("google-generative-ai");
+		});
+
+		test("dispatches built-in and explicitly configured Google APIs to their own endpoints", async () => {
+			writeModelsJson({
+				google: providerConfig(
+					"https://google-proxy.example.com/v1beta",
+					[{ id: "gemini-custom" }],
+					"google-generative-ai",
+				),
+			});
+			const registry = await createModelRegistry(authStorage, modelsJsonPath);
+			const urls: URL[] = [];
+			const fetch: typeof globalThis.fetch = async (input) => {
+				urls.push(new URL(new Request(input).url));
+				return Response.json({ error: { message: "test rejection" } }, { status: 400 });
+			};
+			for (const id of ["gemini-2.5-flash", "gemini-custom"]) {
+				const result = await registry
+					.streamSimple(
+						registry.find("google", id)!,
+						{
+							messages: [{ role: "user", content: "Hello", timestamp: 0 }],
+						},
+						{ fetch },
+					)
+					.result();
+				expect(result.errorMessage).toContain("test rejection");
+			}
+			expect(urls.map((url) => url.pathname)).toEqual([
+				"/v1beta/interactions",
+				"/v1beta/models/gemini-custom:streamGenerateContent",
+			]);
 		});
 
 		test("refresh() picks up baseUrl override changes", async () => {

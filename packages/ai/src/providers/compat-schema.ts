@@ -577,7 +577,7 @@ const GoogleCompatProperties = {
 };
 
 export const GoogleCompatSchema = openObject(GoogleCompatProperties, {
-	description: "Compatibility settings for the Google Generative AI and Vertex APIs.",
+	description: "Compatibility settings for the Google Interactions, Generative AI, and Vertex APIs.",
 	additionalProperties: true,
 });
 
@@ -692,6 +692,7 @@ export const CompatSchemasByApi = {
 	"bedrock-converse-stream": BedrockCompatSchema,
 	"mistral-conversations": MistralConversationsCompatSchema,
 	"google-generative-ai": GoogleCompatSchema,
+	"google-interactions": GoogleCompatSchema,
 	"google-vertex": GoogleCompatSchema,
 	"typesafe-system-one": SystemOneCompatSchema,
 	"cloudflare-workers-ai-system-one": SystemOneCompatSchema,
@@ -738,7 +739,7 @@ export interface AnthropicMessagesCompat extends Static<typeof AnthropicMessages
 export interface BedrockCompat extends Static<typeof BedrockCompatSchema> {}
 /** Compatibility settings for the Mistral chat API. */
 export interface MistralConversationsCompat extends Static<typeof MistralConversationsCompatSchema> {}
-/** Compatibility settings for the Google Generative AI and Vertex APIs. */
+/** Compatibility settings for the Google Interactions, Generative AI, and Vertex APIs. */
 export interface GoogleCompat extends Static<typeof GoogleCompatSchema> {}
 /** Compatibility settings for System One classifier APIs. */
 export interface SystemOneCompat extends Static<typeof SystemOneCompatSchema> {}

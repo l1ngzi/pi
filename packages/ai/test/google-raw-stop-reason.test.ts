@@ -102,6 +102,10 @@ beforeEach(() => {
 });
 
 const PI_USER_AGENT = formatUserAgent();
+const generativeModel: Model<"google-generative-ai"> = {
+	...getModel("google", "gemini-2.5-flash"),
+	api: "google-generative-ai",
+};
 
 const context = normalizeContext({
 	messages: [{ role: "user", content: "hello", timestamp: Date.now() }],
@@ -111,7 +115,7 @@ async function captureGoogleHeaders(headers?: Record<string, string>): Promise<R
 	googleGenAiMock.constructorCalls.length = 0;
 	googleGenAiMock.finishReason = "STOP";
 	googleGenAiMock.includeFunctionCall = false;
-	await streamGoogleGenerativeAi(getModel("google", "gemini-2.5-flash"), context, {
+	await streamGoogleGenerativeAi(generativeModel, context, {
 		apiKey: "test-api-key",
 		headers,
 	}).result();
@@ -126,7 +130,7 @@ describe("Google raw stop reasons", () => {
 		googleGenAiMock.finishReason = "MALFORMED_FUNCTION_CALL";
 		googleGenAiMock.includeFunctionCall = false;
 
-		const stream = streamGoogleGenerativeAi(getModel("google", "gemini-2.5-flash"), context, {
+		const stream = streamGoogleGenerativeAi(generativeModel, context, {
 			apiKey: "test-api-key",
 		});
 
@@ -159,7 +163,7 @@ describe("Google raw stop reasons", () => {
 		{
 			name: "Google Generative AI",
 			createStream: () =>
-				streamGoogleGenerativeAi(getModel("google", "gemini-2.5-flash"), context, {
+				streamGoogleGenerativeAi(generativeModel, context, {
 					apiKey: "test-api-key",
 				}),
 		},
@@ -210,14 +214,13 @@ describe("Google raw stop reasons", () => {
 });
 
 describe("Google provider stream events", () => {
-	const googleModel = getModel("google", "gemini-2.5-flash");
 	const vertexModel = getModel("google-vertex", "gemini-3-flash-preview");
 	const adapters = [
 		{
 			name: "Google Generative AI",
-			model: googleModel,
+			model: generativeModel,
 			createStream: (onProviderStreamEvent: StreamOptions["onProviderStreamEvent"]) =>
-				streamGoogleGenerativeAi(googleModel, context, {
+				streamGoogleGenerativeAi(generativeModel, context, {
 					apiKey: "test-api-key",
 					onProviderStreamEvent,
 				}),

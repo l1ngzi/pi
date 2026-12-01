@@ -197,7 +197,7 @@ Also applies to `azure-openai-responses` and `openai-codex-responses`.
 
 ### `google-generative-ai`
 
-Also applies to `google-vertex`.
+Also applies to `google-interactions` and `google-vertex`.
 
 | Field | Type | Default | Description |
 |---|---|---|---|

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { streamSimple as streamAnthropic } from "../src/api/anthropic-messages.ts";
 import { streamSimple as streamAzure } from "../src/api/azure-openai-responses.ts";
 import { streamSimple as streamGoogle } from "../src/api/google-generative-ai.ts";
+import { streamSimple as streamGoogleInteractions } from "../src/api/google-interactions.ts";
 import { streamSimple as streamMistral } from "../src/api/mistral-conversations.ts";
 import { streamSimple as streamCodex } from "../src/api/openai-codex-responses.ts";
 import { streamSimple as streamOpenAICompletions } from "../src/api/openai-completions.ts";
@@ -34,6 +35,7 @@ describe("direct API authentication", () => {
 		expectMissingAuthThrows(() => streamAnthropic(model("anthropic-messages"), context, {}));
 		expectMissingAuthThrows(() => streamAzure(model("azure-openai-responses"), context, {}));
 		expectMissingAuthThrows(() => streamGoogle(model("google-generative-ai"), context, {}));
+		expectMissingAuthThrows(() => streamGoogleInteractions(model("google-interactions"), context, {}));
 		expectMissingAuthThrows(() => streamMistral(model("mistral-conversations"), context, {}));
 		expectMissingAuthThrows(() => streamCodex(model("openai-codex-responses"), context, {}));
 		expectMissingAuthThrows(() => streamOpenAICompletions(model("openai-completions"), context, {}));

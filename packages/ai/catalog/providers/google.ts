@@ -13,7 +13,7 @@ export default defineProvider({
 	models: (ctx) => {
 		const sources = new Map(modelsDevChatModels(ctx.sources.modelsDev, "google").map((model) => [model.id, model]));
 		return modelsDevModels(ctx, "google", {
-			api: "google-generative-ai",
+			api: "google-interactions",
 			baseUrl: "https://generativelanguage.googleapis.com/v1beta",
 			recordReasoning: false,
 			map: (model, aliasSource) => {
